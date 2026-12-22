@@ -35,6 +35,15 @@ Then work normally. Every file the agent reads is logged to `.retrieval-log.csv`
 > - Hooks only see files the agent reads through goose's file tools and simple shell reads (`cat`, `head`, `tail`, `less`, `more`, `bat`). In Code Mode, log reads with `spore_log_retrieval`.
 > - Interoception is the agent's self-report. There's no ground truth for it.
 
+## Using spore with AGENTS.md
+
+[AGENTS.md](https://agents.md) is the context file agents read at the start of work. Spore doesn't write or edit it. It watches how the files around it get read:
+
+- A read of `AGENTS.md`, like any `.md` file, goes to `.retrieval-log.csv`. Reads of `INDEX.md` files are skipped.
+- Files read together in a session are linked in the proximity graph, so you can see which docs an `AGENTS.md` regularly travels with.
+- `spore_suggest` proposes an `INDEX.md` for directories with four or more retrievals, and consolidation for docs that are read together or rarely used. That's a prompt to move guidance into `AGENTS.md` or a routing doc, and you make the change.
+- `spore_modules` proposes module placements for agent-context-router setups, where `AGENTS.md` names the modules to load.
+
 <details>
 <summary>How it works</summary>
 
