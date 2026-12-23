@@ -41,7 +41,7 @@ Then work normally. Every file the agent reads is logged to `.retrieval-log.csv`
 
 - A read of `AGENTS.md`, like any `.md` file, goes to `.retrieval-log.csv`. Reads of `INDEX.md` files are skipped.
 - Files read together in a session are linked in the proximity graph, so you can see which docs an `AGENTS.md` regularly travels with.
-- `spore_suggest` proposes an `INDEX.md` for directories with four or more retrievals, and consolidation for docs that are read together or rarely used. That's a prompt to move guidance into `AGENTS.md` or a routing doc, and you make the change.
+- `spore_suggest` proposes an `INDEX.md` for directories with enough retrievals (eight or more through the MCP tool, four or more through `scripts/suggest.sh`), and consolidation for docs that are read together or rarely used. That's a prompt to move guidance into `AGENTS.md` or a routing doc, and you make the change.
 - `spore_modules` proposes module placements for agent-context-router setups, where `AGENTS.md` names the modules to load.
 
 <details>
